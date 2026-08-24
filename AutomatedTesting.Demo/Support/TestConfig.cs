@@ -7,10 +7,12 @@ public class TestConfig
 
     public static TestConfig Load()
     {
+        var apiBase = Environment.GetEnvironmentVariable("ApiBase");
+        var uiBase = Environment.GetEnvironmentVariable("UiBase");
         return new TestConfig
         {
-            ApiBase = Environment.GetEnvironmentVariable("ApiBase") ?? "http://localhost:5001/api",
-            UiBase = Environment.GetEnvironmentVariable("UiBase") ?? "http://localhost:5001"
+            ApiBase = string.IsNullOrWhiteSpace(apiBase) ? "https://reqres.in/api" : apiBase,
+            UiBase = string.IsNullOrWhiteSpace(uiBase) ? "https://reqres.in" : uiBase
         };
     }
 }

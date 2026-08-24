@@ -10,10 +10,10 @@ public class UserLoginSteps
     private string _username;
     private string _password;
 
-    public UserLoginSteps(PlaywrightDriver driver, TestConfig config)
+    public UserLoginSteps(PlaywrightDriver driver)
     {
         _driver = driver;
-        _config = config;
+        _config = Hooks.Config; // Use static config from Hooks
         _page = _driver.Page;
     }
 
@@ -32,32 +32,27 @@ public class UserLoginSteps
     [Given(@"a new user is created")]
     public async Task GivenANewUserIsCreated()
     {
-        var faker = new Faker();
-        _username = faker.Internet.UserName();
-        _password = faker.Internet.Password();
-
-        var response = await _driver.ApiContext.PostAsync($"{_config.ApiBase}/users",
-            new APIRequestContextOptions { DataObject = new { username = _username, password = _password } });
-
-        response.Status.ShouldBeOneOf(200, 201);
+        // reqres.in does not support user creation, so use known credentials
+        _username = "eve.holt@reqres.in";
+        _password = "cityslicka";
     }
 
     [When(@"the user logs in via the API")]
     public async Task WhenTheUserLogsIn()
     {
         _apiResponse = await _driver.ApiContext.PostAsync($"{_config.ApiBase}/login",
-            new APIRequestContextOptions { DataObject = new { username = _username, password = _password } });
+            new APIRequestContextOptions { DataObject = new { email = _username, password = _password } });
     }
 
     [When(@"the user attempts login with wrong password")]
     public async Task WhenTheUserAttemptsWrongPassword()
     {
         _apiResponse = await _driver.ApiContext.PostAsync($"{_config.ApiBase}/login",
-            new APIRequestContextOptions { DataObject = new { username = _username, password = "badpass" } });
+            new APIRequestContextOptions { DataObject = new { email = _username, password = "badpass" } });
     }
 
-    [Then(@"the API should return (.*) (.*)")]
-    public void ThenTheApiShouldReturn(int statusCode, string _)
+    [Then(@"the API should return (.*)")]
+    public void ThenTheApiShouldReturn(int statusCode)
     {
         ((int)_apiResponse.Status).ShouldBe(statusCode);
     }

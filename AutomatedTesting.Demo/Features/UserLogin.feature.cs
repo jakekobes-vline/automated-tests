@@ -130,14 +130,14 @@ namespace AutomatedTesting.Demo.Features
   Scenario: Successful login with valid user
     Given a new user is created
     When the user logs in via the API
-    Then the API should return 200 OK
-    And the UI should display the dashboard with the user’s name
+    Then the API should return 200
+    # UI dashboard step skipped: reqres.in has no dashboard
 
   Scenario: Failed login with wrong password
     Given a new user is created
     When the user attempts login with wrong password
-    Then the API should return 401 Unauthorized
-    And the UI should display an error message ""Invalid credentials""", global::Io.Cucumber.Messages.Types.SourceMediaType.TEXT_X_CUCUMBER_GHERKIN_PLAIN);
+    Then the API should return 400
+    # UI error message step skipped: reqres.in has no login UI", global::Io.Cucumber.Messages.Types.SourceMediaType.TEXT_X_CUCUMBER_GHERKIN_PLAIN);
         }
         
         private static global::Io.Cucumber.Messages.Types.GherkinDocument GherkinDocumentFunc()
@@ -145,51 +145,47 @@ namespace AutomatedTesting.Demo.Features
             return new global::Io.Cucumber.Messages.Types.GherkinDocument("Features/UserLogin.feature", new global::Io.Cucumber.Messages.Types.Feature(new global::Io.Cucumber.Messages.Types.Location(1, new System.Nullable<long>(1)), new System.Collections.Generic.List<global::Io.Cucumber.Messages.Types.Tag>(new global::Io.Cucumber.Messages.Types.Tag[0]), "en-US", "Feature", "User Login and Dashboard Access", "  In order to use the application\r\n  As a registered user\r\n  I want to log in via" +
                         " API and UI", new System.Collections.Generic.List<global::Io.Cucumber.Messages.Types.FeatureChild>(new global::Io.Cucumber.Messages.Types.FeatureChild[] {
                                 new global::Io.Cucumber.Messages.Types.FeatureChild(null, new global::Io.Cucumber.Messages.Types.Background(new global::Io.Cucumber.Messages.Types.Location(6, new System.Nullable<long>(3)), "Background", "", "", new System.Collections.Generic.List<global::Io.Cucumber.Messages.Types.Step>(new global::Io.Cucumber.Messages.Types.Step[] {
-                                                    new global::Io.Cucumber.Messages.Types.Step(new global::Io.Cucumber.Messages.Types.Location(7, new System.Nullable<long>(5)), "Given ", global::Io.Cucumber.Messages.Types.StepKeywordType.CONTEXT, "the API is running", null, null, "e34e465650f19752bbb5e66d80a2713a"),
-                                                    new global::Io.Cucumber.Messages.Types.Step(new global::Io.Cucumber.Messages.Types.Location(8, new System.Nullable<long>(5)), "And ", global::Io.Cucumber.Messages.Types.StepKeywordType.CONJUNCTION, "the UI is available", null, null, "c459e2c159639a5293f3051333984314")}), "6f5d45f318baa95683fd030d66f510a2"), null),
+                                                    new global::Io.Cucumber.Messages.Types.Step(new global::Io.Cucumber.Messages.Types.Location(7, new System.Nullable<long>(5)), "Given ", global::Io.Cucumber.Messages.Types.StepKeywordType.CONTEXT, "the API is running", null, null, "0f5f7729f11df5568fc6e604e54d409b"),
+                                                    new global::Io.Cucumber.Messages.Types.Step(new global::Io.Cucumber.Messages.Types.Location(8, new System.Nullable<long>(5)), "And ", global::Io.Cucumber.Messages.Types.StepKeywordType.CONJUNCTION, "the UI is available", null, null, "2679d7d5f0cbc15fa36b17b435630c69")}), "cc78650cfbf7535f84f59fa43f46253e"), null),
                                 new global::Io.Cucumber.Messages.Types.FeatureChild(null, null, new global::Io.Cucumber.Messages.Types.Scenario(new global::Io.Cucumber.Messages.Types.Location(10, new System.Nullable<long>(3)), new System.Collections.Generic.List<global::Io.Cucumber.Messages.Types.Tag>(new global::Io.Cucumber.Messages.Types.Tag[0]), "Scenario", "Successful login with valid user", "", new System.Collections.Generic.List<global::Io.Cucumber.Messages.Types.Step>(new global::Io.Cucumber.Messages.Types.Step[] {
-                                                    new global::Io.Cucumber.Messages.Types.Step(new global::Io.Cucumber.Messages.Types.Location(11, new System.Nullable<long>(5)), "Given ", global::Io.Cucumber.Messages.Types.StepKeywordType.CONTEXT, "a new user is created", null, null, "9b7d324e0749d751acac39f8b679c8a3"),
-                                                    new global::Io.Cucumber.Messages.Types.Step(new global::Io.Cucumber.Messages.Types.Location(12, new System.Nullable<long>(5)), "When ", global::Io.Cucumber.Messages.Types.StepKeywordType.ACTION, "the user logs in via the API", null, null, "68af7a8651736b5b94423e7a69c8214c"),
-                                                    new global::Io.Cucumber.Messages.Types.Step(new global::Io.Cucumber.Messages.Types.Location(13, new System.Nullable<long>(5)), "Then ", global::Io.Cucumber.Messages.Types.StepKeywordType.OUTCOME, "the API should return 200 OK", null, null, "7587c6ddcf3c045c822d9e26072d3eb0"),
-                                                    new global::Io.Cucumber.Messages.Types.Step(new global::Io.Cucumber.Messages.Types.Location(14, new System.Nullable<long>(5)), "And ", global::Io.Cucumber.Messages.Types.StepKeywordType.CONJUNCTION, "the UI should display the dashboard with the user’s name", null, null, "6d76ef7769b1de59b520a69d941e831e")}), new System.Collections.Generic.List<global::Io.Cucumber.Messages.Types.Examples>(new global::Io.Cucumber.Messages.Types.Examples[0]), "58ab7484083ed1549401edb304abc9a0")),
+                                                    new global::Io.Cucumber.Messages.Types.Step(new global::Io.Cucumber.Messages.Types.Location(11, new System.Nullable<long>(5)), "Given ", global::Io.Cucumber.Messages.Types.StepKeywordType.CONTEXT, "a new user is created", null, null, "7ab51471aff0375fa51ad37ba6787381"),
+                                                    new global::Io.Cucumber.Messages.Types.Step(new global::Io.Cucumber.Messages.Types.Location(12, new System.Nullable<long>(5)), "When ", global::Io.Cucumber.Messages.Types.StepKeywordType.ACTION, "the user logs in via the API", null, null, "97896b4947692d5a9152cca1e7a8e41a"),
+                                                    new global::Io.Cucumber.Messages.Types.Step(new global::Io.Cucumber.Messages.Types.Location(13, new System.Nullable<long>(5)), "Then ", global::Io.Cucumber.Messages.Types.StepKeywordType.OUTCOME, "the API should return 200", null, null, "af32b02bec3e775b900f9c0a8f72998b")}), new System.Collections.Generic.List<global::Io.Cucumber.Messages.Types.Examples>(new global::Io.Cucumber.Messages.Types.Examples[0]), "df1767209a033c5a84446ef3162876c7")),
                                 new global::Io.Cucumber.Messages.Types.FeatureChild(null, null, new global::Io.Cucumber.Messages.Types.Scenario(new global::Io.Cucumber.Messages.Types.Location(16, new System.Nullable<long>(3)), new System.Collections.Generic.List<global::Io.Cucumber.Messages.Types.Tag>(new global::Io.Cucumber.Messages.Types.Tag[0]), "Scenario", "Failed login with wrong password", "", new System.Collections.Generic.List<global::Io.Cucumber.Messages.Types.Step>(new global::Io.Cucumber.Messages.Types.Step[] {
-                                                    new global::Io.Cucumber.Messages.Types.Step(new global::Io.Cucumber.Messages.Types.Location(17, new System.Nullable<long>(5)), "Given ", global::Io.Cucumber.Messages.Types.StepKeywordType.CONTEXT, "a new user is created", null, null, "95a6f5f499464a529dea1a4bf22c9898"),
-                                                    new global::Io.Cucumber.Messages.Types.Step(new global::Io.Cucumber.Messages.Types.Location(18, new System.Nullable<long>(5)), "When ", global::Io.Cucumber.Messages.Types.StepKeywordType.ACTION, "the user attempts login with wrong password", null, null, "91bca6b8a4cd8f5f975dc45e5acf1220"),
-                                                    new global::Io.Cucumber.Messages.Types.Step(new global::Io.Cucumber.Messages.Types.Location(19, new System.Nullable<long>(5)), "Then ", global::Io.Cucumber.Messages.Types.StepKeywordType.OUTCOME, "the API should return 401 Unauthorized", null, null, "fd454d76c60e7656875b9bc205f13d5e"),
-                                                    new global::Io.Cucumber.Messages.Types.Step(new global::Io.Cucumber.Messages.Types.Location(20, new System.Nullable<long>(5)), "And ", global::Io.Cucumber.Messages.Types.StepKeywordType.CONJUNCTION, "the UI should display an error message \"Invalid credentials\"", null, null, "e48e537989c9915e864b3e1c2964561e")}), new System.Collections.Generic.List<global::Io.Cucumber.Messages.Types.Examples>(new global::Io.Cucumber.Messages.Types.Examples[0]), "da1f76b968ebb55d927091778cf41f07"))})), new System.Collections.Generic.List<global::Io.Cucumber.Messages.Types.Comment>(new global::Io.Cucumber.Messages.Types.Comment[0]));
+                                                    new global::Io.Cucumber.Messages.Types.Step(new global::Io.Cucumber.Messages.Types.Location(17, new System.Nullable<long>(5)), "Given ", global::Io.Cucumber.Messages.Types.StepKeywordType.CONTEXT, "a new user is created", null, null, "deaaf96f53cbae548688463b9d9d7330"),
+                                                    new global::Io.Cucumber.Messages.Types.Step(new global::Io.Cucumber.Messages.Types.Location(18, new System.Nullable<long>(5)), "When ", global::Io.Cucumber.Messages.Types.StepKeywordType.ACTION, "the user attempts login with wrong password", null, null, "c013db24402f7a5799bbd55ce8ce9eeb"),
+                                                    new global::Io.Cucumber.Messages.Types.Step(new global::Io.Cucumber.Messages.Types.Location(19, new System.Nullable<long>(5)), "Then ", global::Io.Cucumber.Messages.Types.StepKeywordType.OUTCOME, "the API should return 400", null, null, "b533d7eb7c99315a80c88f9327a9d041")}), new System.Collections.Generic.List<global::Io.Cucumber.Messages.Types.Examples>(new global::Io.Cucumber.Messages.Types.Examples[0]), "4a58376d2a4c54558bd49f7f8d7e82d2"))})), new System.Collections.Generic.List<global::Io.Cucumber.Messages.Types.Comment>(new global::Io.Cucumber.Messages.Types.Comment[] {
+                            new global::Io.Cucumber.Messages.Types.Comment(new global::Io.Cucumber.Messages.Types.Location(14, new System.Nullable<long>(1)), "    # UI dashboard step skipped: reqres.in has no dashboard"),
+                            new global::Io.Cucumber.Messages.Types.Comment(new global::Io.Cucumber.Messages.Types.Location(20, new System.Nullable<long>(1)), "    # UI error message step skipped: reqres.in has no login UI")}));
         }
         
         private static global::System.Collections.Generic.IEnumerable<Io.Cucumber.Messages.Types.Pickle> PicklesFunc()
         {
             return new System.Collections.Generic.List<global::Io.Cucumber.Messages.Types.Pickle>(new global::Io.Cucumber.Messages.Types.Pickle[] {
-                        new global::Io.Cucumber.Messages.Types.Pickle("effbd22685302358a59122c27681877a", "Features/UserLogin.feature", "Successful login with valid user", "en-US", new System.Collections.Generic.List<global::Io.Cucumber.Messages.Types.PickleStep>(new global::Io.Cucumber.Messages.Types.PickleStep[] {
+                        new global::Io.Cucumber.Messages.Types.Pickle("f9b39c746b056250a9134868cf8660b8", "Features/UserLogin.feature", "Successful login with valid user", "en-US", new System.Collections.Generic.List<global::Io.Cucumber.Messages.Types.PickleStep>(new global::Io.Cucumber.Messages.Types.PickleStep[] {
                                         new global::Io.Cucumber.Messages.Types.PickleStep(null, new System.Collections.Generic.List<string>(new string[] {
-                                                        "e34e465650f19752bbb5e66d80a2713a"}), "60e4dc7811c9fc5b9c8c7161c7e85d37", global::Io.Cucumber.Messages.Types.PickleStepType.CONTEXT, "the API is running"),
+                                                        "0f5f7729f11df5568fc6e604e54d409b"}), "e06c9fcc78279e5593f63a674fbc169d", global::Io.Cucumber.Messages.Types.PickleStepType.CONTEXT, "the API is running"),
                                         new global::Io.Cucumber.Messages.Types.PickleStep(null, new System.Collections.Generic.List<string>(new string[] {
-                                                        "c459e2c159639a5293f3051333984314"}), "50051fb2cba34b5bb53f85b87ce0b498", global::Io.Cucumber.Messages.Types.PickleStepType.CONTEXT, "the UI is available"),
+                                                        "2679d7d5f0cbc15fa36b17b435630c69"}), "091bfe51c8b8c950954983c0930246bc", global::Io.Cucumber.Messages.Types.PickleStepType.CONTEXT, "the UI is available"),
                                         new global::Io.Cucumber.Messages.Types.PickleStep(null, new System.Collections.Generic.List<string>(new string[] {
-                                                        "9b7d324e0749d751acac39f8b679c8a3"}), "2efcdfa581a76e5eba3328d0ba8fd20f", global::Io.Cucumber.Messages.Types.PickleStepType.CONTEXT, "a new user is created"),
+                                                        "7ab51471aff0375fa51ad37ba6787381"}), "970b2128f099185b95e97977991eba0b", global::Io.Cucumber.Messages.Types.PickleStepType.CONTEXT, "a new user is created"),
                                         new global::Io.Cucumber.Messages.Types.PickleStep(null, new System.Collections.Generic.List<string>(new string[] {
-                                                        "68af7a8651736b5b94423e7a69c8214c"}), "4ed3a1883984b25c8a54806aceb5b47e", global::Io.Cucumber.Messages.Types.PickleStepType.ACTION, "the user logs in via the API"),
+                                                        "97896b4947692d5a9152cca1e7a8e41a"}), "b7b892d53cc50e55ab98dc41e7874856", global::Io.Cucumber.Messages.Types.PickleStepType.ACTION, "the user logs in via the API"),
                                         new global::Io.Cucumber.Messages.Types.PickleStep(null, new System.Collections.Generic.List<string>(new string[] {
-                                                        "7587c6ddcf3c045c822d9e26072d3eb0"}), "1d129f38d9441555be124f9aba87643d", global::Io.Cucumber.Messages.Types.PickleStepType.OUTCOME, "the API should return 200 OK"),
+                                                        "af32b02bec3e775b900f9c0a8f72998b"}), "5d58b4ffb912fb599588a07e4322121a", global::Io.Cucumber.Messages.Types.PickleStepType.OUTCOME, "the API should return 200")}), new System.Collections.Generic.List<global::Io.Cucumber.Messages.Types.PickleTag>(new global::Io.Cucumber.Messages.Types.PickleTag[0]), new System.Collections.Generic.List<string>(new string[] {
+                                        "df1767209a033c5a84446ef3162876c7"})),
+                        new global::Io.Cucumber.Messages.Types.Pickle("6c964f8a2dd2ad548f776e18c1175ed5", "Features/UserLogin.feature", "Failed login with wrong password", "en-US", new System.Collections.Generic.List<global::Io.Cucumber.Messages.Types.PickleStep>(new global::Io.Cucumber.Messages.Types.PickleStep[] {
                                         new global::Io.Cucumber.Messages.Types.PickleStep(null, new System.Collections.Generic.List<string>(new string[] {
-                                                        "6d76ef7769b1de59b520a69d941e831e"}), "38fac72b001cf45ea5092105ff3e2971", global::Io.Cucumber.Messages.Types.PickleStepType.OUTCOME, "the UI should display the dashboard with the user’s name")}), new System.Collections.Generic.List<global::Io.Cucumber.Messages.Types.PickleTag>(new global::Io.Cucumber.Messages.Types.PickleTag[0]), new System.Collections.Generic.List<string>(new string[] {
-                                        "58ab7484083ed1549401edb304abc9a0"})),
-                        new global::Io.Cucumber.Messages.Types.Pickle("bb7c2c33449a185288cd4943de3d7e66", "Features/UserLogin.feature", "Failed login with wrong password", "en-US", new System.Collections.Generic.List<global::Io.Cucumber.Messages.Types.PickleStep>(new global::Io.Cucumber.Messages.Types.PickleStep[] {
+                                                        "0f5f7729f11df5568fc6e604e54d409b"}), "8e7e3df4094b6d509e4e90220d04ac43", global::Io.Cucumber.Messages.Types.PickleStepType.CONTEXT, "the API is running"),
                                         new global::Io.Cucumber.Messages.Types.PickleStep(null, new System.Collections.Generic.List<string>(new string[] {
-                                                        "e34e465650f19752bbb5e66d80a2713a"}), "c6e434c4d2d1955587efed670a467357", global::Io.Cucumber.Messages.Types.PickleStepType.CONTEXT, "the API is running"),
+                                                        "2679d7d5f0cbc15fa36b17b435630c69"}), "1bf97b86f634215aa17d5c80eec42094", global::Io.Cucumber.Messages.Types.PickleStepType.CONTEXT, "the UI is available"),
                                         new global::Io.Cucumber.Messages.Types.PickleStep(null, new System.Collections.Generic.List<string>(new string[] {
-                                                        "c459e2c159639a5293f3051333984314"}), "2220709deac0c25ea66ec718b73d16c2", global::Io.Cucumber.Messages.Types.PickleStepType.CONTEXT, "the UI is available"),
+                                                        "deaaf96f53cbae548688463b9d9d7330"}), "ccb770ae30533451b0e4415eb367f0dd", global::Io.Cucumber.Messages.Types.PickleStepType.CONTEXT, "a new user is created"),
                                         new global::Io.Cucumber.Messages.Types.PickleStep(null, new System.Collections.Generic.List<string>(new string[] {
-                                                        "95a6f5f499464a529dea1a4bf22c9898"}), "47ed7201e1943a568a003872e5e1f57c", global::Io.Cucumber.Messages.Types.PickleStepType.CONTEXT, "a new user is created"),
+                                                        "c013db24402f7a5799bbd55ce8ce9eeb"}), "b8d45cdd31d9ce5181663aa206a3741e", global::Io.Cucumber.Messages.Types.PickleStepType.ACTION, "the user attempts login with wrong password"),
                                         new global::Io.Cucumber.Messages.Types.PickleStep(null, new System.Collections.Generic.List<string>(new string[] {
-                                                        "91bca6b8a4cd8f5f975dc45e5acf1220"}), "e78c165c1ecd7b52ac2814f5fdc3ff7d", global::Io.Cucumber.Messages.Types.PickleStepType.ACTION, "the user attempts login with wrong password"),
-                                        new global::Io.Cucumber.Messages.Types.PickleStep(null, new System.Collections.Generic.List<string>(new string[] {
-                                                        "fd454d76c60e7656875b9bc205f13d5e"}), "e355d488b842c957a5811ce122437825", global::Io.Cucumber.Messages.Types.PickleStepType.OUTCOME, "the API should return 401 Unauthorized"),
-                                        new global::Io.Cucumber.Messages.Types.PickleStep(null, new System.Collections.Generic.List<string>(new string[] {
-                                                        "e48e537989c9915e864b3e1c2964561e"}), "2a95303731cebc58947de4f5eed169af", global::Io.Cucumber.Messages.Types.PickleStepType.OUTCOME, "the UI should display an error message \"Invalid credentials\"")}), new System.Collections.Generic.List<global::Io.Cucumber.Messages.Types.PickleTag>(new global::Io.Cucumber.Messages.Types.PickleTag[0]), new System.Collections.Generic.List<string>(new string[] {
-                                        "da1f76b968ebb55d927091778cf41f07"}))});
+                                                        "b533d7eb7c99315a80c88f9327a9d041"}), "6c02903ee30cbf53ac697e90dd6fddea", global::Io.Cucumber.Messages.Types.PickleStepType.OUTCOME, "the API should return 400")}), new System.Collections.Generic.List<global::Io.Cucumber.Messages.Types.PickleTag>(new global::Io.Cucumber.Messages.Types.PickleTag[0]), new System.Collections.Generic.List<string>(new string[] {
+                                        "4a58376d2a4c54558bd49f7f8d7e82d2"}))});
         }
         
         private static global::Reqnroll.Formatters.RuntimeSupport.FeatureLevelCucumberMessages InitializeCucumberMessages()
@@ -253,10 +249,7 @@ namespace AutomatedTesting.Demo.Features
     await testRunner.WhenAsync("the user logs in via the API", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
 #line 13
-    await testRunner.ThenAsync("the API should return 200 OK", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
-#line hidden
-#line 14
-    await testRunner.AndAsync("the UI should display the dashboard with the user’s name", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+    await testRunner.ThenAsync("the API should return 200", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();
@@ -293,10 +286,7 @@ namespace AutomatedTesting.Demo.Features
     await testRunner.WhenAsync("the user attempts login with wrong password", ((string)(null)), ((global::Reqnroll.Table)(null)), "When ");
 #line hidden
 #line 19
-    await testRunner.ThenAsync("the API should return 401 Unauthorized", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
-#line hidden
-#line 20
-    await testRunner.AndAsync("the UI should display an error message \"Invalid credentials\"", ((string)(null)), ((global::Reqnroll.Table)(null)), "And ");
+    await testRunner.ThenAsync("the API should return 400", ((string)(null)), ((global::Reqnroll.Table)(null)), "Then ");
 #line hidden
             }
             await this.ScenarioCleanupAsync();

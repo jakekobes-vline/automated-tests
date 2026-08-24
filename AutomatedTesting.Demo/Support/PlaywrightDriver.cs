@@ -19,7 +19,10 @@ public class PlaywrightDriver : IDisposable
         var context = _browser.NewContextAsync().Result;
         Page = context.NewPageAsync().Result;
 
-        ApiContext = _playwright.APIRequest.NewContextAsync().Result;
+        ApiContext = _playwright.APIRequest.NewContextAsync(new APIRequestNewContextOptions
+        {
+            IgnoreHTTPSErrors = true
+        }).Result;
     }
 
     public void Dispose()
